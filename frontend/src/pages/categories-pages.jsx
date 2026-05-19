@@ -6,7 +6,7 @@ import { ProductCard } from "@/components/product-card";
 import { Breadcrumbs, PageHeader, getQuery } from "@/components/shell";
 import { NETHRA_DATA } from "@/data/data";
 import { Icons } from "@/lib/icons";
-import { IMG, CATEGORY_IMAGES } from "@/lib/images";
+import { CATEGORY_IMAGES } from "@/lib/images";
 import { useCategories, useCategory, useProducts } from "@/api/hooks";
 
 /** Normalises API CategoryItem (sku_prefix) to the display shape the JSX
@@ -43,7 +43,6 @@ function BentoTile({ cat, layout }) {
   return (
     <a
       href={"/pages/storefront/category.html?slug=" + cat.slug}
-      className="reveal"
       style={{
         gridColumn: layout.col,
         gridRow: layout.row,
