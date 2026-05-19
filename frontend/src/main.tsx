@@ -24,9 +24,9 @@ const queryClient = new QueryClient({
 });
 
 // Seed mock localStorage on boot. Idempotent — only writes missing keys.
-if (import.meta.env.VITE_MOCK_MODE === "1") {
-  seedMockStore();
-}
+// Always seed in hybrid mode too: cart/orders/enquiries/notifications still
+// run against the mock-adapter and need their seed data + wishlist/compare.
+seedMockStore();
 
 ReactDOM.createRoot(document.getElementById("root")!).render(
   <React.StrictMode>

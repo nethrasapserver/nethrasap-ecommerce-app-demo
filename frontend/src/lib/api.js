@@ -1,26 +1,34 @@
 /* Nethrasap frontend API client.
  *
- * Plain fetch wrapper for the FastAPI backend at /api/v1/*.
- * The base URL defaults to the page's origin (so it works behind Caddy in
- * prod) and can be overridden at runtime via `window.NETHRA_API_BASE`.
+ * Plain fetch wrapper for the FastAPI backend.
+ * Base URL priority:
+ *   1. runtime override: `window.NETHRA_API_BASE`
+ *   2. build-time env:   `import.meta.env.VITE_API_BASE`
+ *   3. same-origin fallback (works when frontend + backend share a host)
+ *
+ * If VITE_API_BASE already contains `/api/v1`, we don't double-suffix.
  *
  *   await api.products.list({ q: "amox", category: "antibiotics" })
- *   await api.products.get("amoxicillin-500mg-capsules")
  *   await api.auth.login({ email, password })
  *   await api.auth.me()
  */
 const API_PREFIX = "/api/v1";
 const TOKEN_KEY = "nethrasap.token";
 
+const ENV_BASE = (import.meta.env.VITE_API_BASE || "").replace(/\/$/, "");
+
 function getBaseUrl() {
-  if (typeof window === "undefined") return "";
-  return (window.NETHRA_API_BASE || "").replace(/\/$/, "");
+  if (typeof window === "undefined") return ENV_BASE;
+  return ((window.NETHRA_API_BASE || ENV_BASE) || "").replace(/\/$/, "");
 }
 
 function buildUrl(path, query) {
   const base = getBaseUrl();
+  // If the configured base already ends with /api/v1, don't append it again.
+  const hasPrefix = base.endsWith(API_PREFIX);
   const origin = base || (typeof window !== "undefined" ? window.location.origin : "");
-  const url = new URL(origin + API_PREFIX + path);
+  const prefix = hasPrefix ? "" : API_PREFIX;
+  const url = new URL(origin + prefix + path);
   if (query && typeof query === "object") {
     Object.entries(query).forEach(([k, v]) => {
       if (v !== undefined && v !== null && v !== "" && v !== false) {
@@ -106,6 +114,8 @@ export const api = {
     me: () => request("GET", "/auth/me"),
   },
 };
+
+export { request, readToken };
 
 if (typeof window !== "undefined") {
   // Keep a window-global handle for non-React callers (legacy code, console).
