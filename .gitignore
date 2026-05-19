@@ -1,0 +1,72 @@
+# =====================================================
+# Nethrasap — repo-wide ignore
+# =====================================================
+
+# --- Secrets ---
+.env
+.env.local
+.env.*.local
+.env.production
+*.pem
+*.key
+
+# --- Node / Frontend ---
+node_modules/
+dist/
+build/
+.cache/
+.parcel-cache/
+.vite/
+.next/
+.turbo/
+*.tsbuildinfo
+
+# --- Python / Backend ---
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+htmlcov/
+.coverage
+.coverage.*
+.tox/
+
+# --- uv / package managers ---
+.uv-cache/
+
+# --- Docker / DB volumes ---
+postgres-data/
+redis-data/
+
+# --- Editor / OS ---
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# --- Logs ---
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# --- Generated / scratch ---
+backend/scripts/seed_data.json
+*.tmp
+*.bak
+
+# --- AI / agent scratch ---
+.agents/
+skills-lock.json
+.claude/
